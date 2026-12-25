@@ -1,33 +1,47 @@
-# Certificate Archive
+# 🌿 Certificate Archive
 
-A static mirror of [certificatearchive.freebuff.app](https://certificatearchive.freebuff.app/). It shows a list of certificates in a table with a colorful creeper border.
+> A living archive of certificates — wrapped in vines, served with style.
 
-## What is inside
+![Status](https://img.shields.io/badge/status-live-brightgreen) ![Static](https://img.shields.io/badge/type-static%20site-blue) ![Node](https://img.shields.io/badge/node-%3E%3D14-339933)
 
-- `public/` holds the static site files (HTML, CSS, JS, images).
-- `server.js` is a small Node.js static server. It serves files from `public/` on port 3000.
-- `vercel.json` sets the output directory to `public` for Vercel.
-- `public/assets/drops-vine.js` renders the certificate table from Supabase.
-- `public/assets/page-vine.js` renders the vertical creeper on the left edge.
-- `public/assets/drops-vine.css` holds the table and creeper styles.
+---
 
-## Run locally
+## ✨ What it is
 
-1. Install Node.js (version 14 or newer).
-2. Run:
+Certificate Archive is a visual gallery of certificates. Each certificate shows its title, issuer, date, category, and status in a clean table. The table is framed by a colorful creeper border with leaves. A vertical creeper runs down the left edge of the page.
+
+Click any row in the table to open the certificate PDF in a new tab.
+
+## 📦 What is inside
 
 ```
+├── public/
+│   ├── index.html
+│   ├── logo.svg
+│   ├── manifest.webmanifest
+│   └── assets/
+│       ├── drops-vine.js      ← table + creeper border
+│       ├── drops-vine.css     ← table & creeper styles
+│       ├── page-vine.js       ← left vertical creeper
+│       ├── Landing-*.js       ← main page bundle
+│       └── ...
+├── server.js                  ← static file server (port 3000)
+├── vercel.json                ← Vercel output config
+└── package.json
+```
+
+## 🚀 Run locally
+
+```bash
 npm start
 ```
 
-3. Open http://localhost:3000 in your browser.
+Then open **http://localhost:3000**.
 
-## Deploy on Vercel
+## 🗄️ Data source
 
-1. Import this repository in Vercel.
-2. Vercel reads `vercel.json` and serves the `public/` folder.
-3. No build step is needed.
+Certificates load at runtime from Supabase. The table shows real rows from the database. Each row links to its PDF.
 
-## Data source
+---
 
-Certificates load from Supabase at runtime. The table shows real rows from the database. Click a row to open its PDF.
+Made with 🌱 and code.
